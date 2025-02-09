@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>&lt;stripe-payment-element&gt;</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💳</text></svg>"
+    />
+    <style>
+      html {
+        color-scheme: light dark;
+        font-family: system-ui, ui-sans-serif, sans-serif;
+        line-height: 1.5;
+      }
+      body {
+        align-content: center;
+        box-sizing: border-box;
+        height: 100vh;
+        margin: 0 auto;
+        max-width: 65ch;
+        padding: 1em;
+      }
+      h1 {
+        margin-block: 0;
+      }
+      stripe-payment-element:defined {
+        display: block;
+        margin-block: 1em;
+      }
+    </style>
+    <script type="module">
+      import { Pane } from 'https://cdn.jsdelivr.net/npm/tweakpane@4.0.5/dist/tweakpane.min.js'
+      import './register.js'
+
+      const requiredProps = {
+        publishableKey:
+          'pk_test_51IWqzrHyONvaRu425ztPbE0OPZzHXbmyBfusFNUcGv733ocHGd22JCVXXrOVHNtW0UOgFQp2EmsxqxP03DLLu4Vq00Y753KItM',
+        mode: 'payment',
+        currency: 'usd',
+        amount: 100,
+      }
+      const optionalProps = {
+        theme: 'stripe',
+        labels: 'auto',
+        inputs: 'spaced',
+        layout: 'accordion',
+      }
+      const props = {
+        ...requiredProps,
+        ...optionalProps,
+      }
+
+      const $el = document.createElement('stripe-payment-element')
+      Object.assign($el, requiredProps)
+      document.body.appendChild($el)
+
+      const pane = new Pane({ title: 'Properties', expanded: false, container: document.body })
+      const onChange = e => ($el[e.target.key] = e.value)
+
+      pane.addBinding(props, 'publishableKey', { hidden: true })
+
+      const charge = pane.addFolder({ title: 'Charge' })
+      charge
+        .addBinding(props, 'mode', { options: { payment: 'payment', setup: 'setup', subscription: 'subscription' } })
+        .on('change', e => {
+          // `amount` is not applicable when `mode` is `'setup'`
+          amount.disabled = e.value === 'setup'
+          amount.disabled
+            ? (($el.amount = undefined), onChange(e))
+            : (onChange(e), ($el.amount = amount.controller.value.rawValue))
+        })
+      const amount = charge.addBinding(props, 'amount', { min: 0, step: 1 }).on('change', onChange)
+      charge.addBinding(props, 'currency').on('change', onChange)
+
+      const appearance = pane.addFolder({ title: 'Appearance' })
+      appearance
+        .addBinding(props, 'theme', { options: { stripe: 'stripe', night: 'night', flat: 'flat' } })
+        .on('change', onChange)
+      appearance
+        .addBinding(props, 'layout', { options: { accordion: 'accordion', tabs: 'tabs' } })
+        .on('change', onChange)
+      appearance
+        .addBinding(props, 'labels', { options: { auto: 'auto', above: 'above', floating: 'floating' } })
+        .on('change', onChange)
+      appearance
+        .addBinding(props, 'inputs', { options: { spaced: 'spaced', condensed: 'condensed' } })
+        .on('change', onChange)
+    </script>
+  </head>
+  <body>
+    <h1><code>&lt;stripe-payment-element&gt;</code></h1>
+    <p>
+      💳 A web component to accept payments using Stripe's
+      <a href="https://docs.stripe.com/payments/payment-element">Payment Element</a>. (<a
+        href="https://github.com/rbardini/stripe-payment-element"
+        >GitHub</a
+      >)
+    </p>
+  </body>
+</html>

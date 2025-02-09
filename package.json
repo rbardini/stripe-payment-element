@@ -1,0 +1,47 @@
+{
+  "name": "stripe-payment-element",
+  "version": "0.0.0-development",
+  "description": "A web component to accept payments using Stripe's Payment Element",
+  "keywords": [
+    "stripe",
+    "payment",
+    "checkout",
+    "web-component"
+  ],
+  "homepage": "https://github.com/rbardini/stripe-payment-element",
+  "bugs": {
+    "url": "https://github.com/rbardini/stripe-payment-element/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rbardini/stripe-payment-element.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Rafael Bardini",
+    "email": "rafael@rbardini.com",
+    "url": "https://rbardini.com/"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./register": "./dist/register.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "format": "prettier ."
+  },
+  "devDependencies": {
+    "prettier": "3.8.1",
+    "prettier-plugin-organize-imports": "4.3.0",
+    "prettier-plugin-packagejson": "3.0.2",
+    "vite": "8.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
