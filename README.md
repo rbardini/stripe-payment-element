@@ -46,7 +46,7 @@ Then unpack it into your project and:
 <script type="module" src="register.js"></script>
 ```
 
-Or embed from a third-party CDN:
+Or embed from a third-party CDN (not recommended for production use):
 
 ```html
 <!-- esm.sh CDN -->
@@ -59,7 +59,7 @@ Or embed from a third-party CDN:
 ```
 
 > [!TIP]
-> Specify a fully resolved package version number to avoid redirects.
+> Specify a fully resolved package version number to avoid redirects and breaking changes.
 
 ## Options
 
